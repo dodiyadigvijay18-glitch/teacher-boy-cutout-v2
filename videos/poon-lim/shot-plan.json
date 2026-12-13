@@ -1,0 +1,282 @@
+{
+ "audio": "vo.wav",
+ "audioDurationSec": 42.48,
+ "fps": 30,
+ "totalFrames": 1275,
+ "endSec": 42.5,
+ "timingNote": "Boundaries come from silence detection (reliable); inner word times from words.mjs --align are approximate.",
+ "castLock": {
+  "PoonLim": "WORKER",
+  "crew": [
+   "ENGINEER",
+   "OFFICER",
+   "TECHNICIAN"
+  ],
+  "fishermen": [
+   "DRIVER",
+   "FRIEND"
+  ]
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 3.5,
+   "beat": "Hook",
+   "subject": "Wide-to-medium: lone raft on endless sea",
+   "acting": "WORKER sits on raft, worried",
+   "camera": "Crane pull-in from high wide to medium",
+   "lighting": "Midday ocean, big sky",
+   "fx": "Glints on water, gentle swell",
+   "sfx": "Wind/waves",
+   "captionChunks": "समंदर के बीच | एक छोटे से | लकड़ी के तख्ते पर",
+   "shot": 1,
+   "dur": 3.5,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 3.5,
+   "end": 7.0,
+   "beat": "Hook",
+   "subject": "Raft plank with tally marks; sky cycles day-to-night behind",
+   "acting": "WORKER sits, then slumps (lean)",
+   "camera": "Slow orbit around raft",
+   "lighting": "Sky grade shifts day→dusk→night",
+   "fx": "Tally marks accumulate",
+   "sfx": "Low drone",
+   "captionChunks": "133 दिन | ज़िंदा रहा",
+   "shot": 2,
+   "dur": 3.5,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 7.0,
+   "end": 10.5,
+   "beat": "1942",
+   "subject": "Merchant ship on calm sea, crew on deck",
+   "acting": "ENGINEER, OFFICER, TECHNICIAN on deck; WORKER at rail",
+   "camera": "Low truck-left past the ship",
+   "lighting": "Dusk, warm sun",
+   "fx": "Smoke from funnel",
+   "sfx": "Ship hum, gulls",
+   "captionChunks": "1942 में | Poon Lim का जहाज़",
+   "shot": 3,
+   "dur": 3.5,
+   "cast": [
+    "ENGINEER",
+    "OFFICER",
+    "TECHNICIAN",
+    "WORKER"
+   ]
+  },
+  {
+   "start": 10.5,
+   "end": 13.4,
+   "beat": "Torpedo",
+   "subject": "Periscope-height view of sea, white torpedo wake approaching",
+   "acting": "None (ship tiny in distance)",
+   "camera": "Slow push toward ship along the wake",
+   "lighting": "Dusk, cooler grade",
+   "fx": "Wake foam trail",
+   "sfx": "Rising sonar-like tone",
+   "captionChunks": "Atlantic Ocean में | एक torpedo",
+   "shot": 4,
+   "dur": 2.9,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 13.4,
+   "end": 15.3,
+   "beat": "Torpedo",
+   "subject": "Hit: fireball, ship tilts and breaks",
+   "acting": "Crew reacts (surprised, stunned)",
+   "camera": "Wide, impact shake at the word torpedo",
+   "lighting": "Fire glow on water",
+   "fx": "Fireball, debris, smoke",
+   "sfx": "Explosion, creak",
+   "captionChunks": "से डूब गया",
+   "shot": 5,
+   "dur": 1.9,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 15.3,
+   "end": 17.5,
+   "beat": "Sole survivor",
+   "subject": "Empty sea with floating planks and one head in the water",
+   "acting": "WORKER clings to debris",
+   "camera": "Slow crane up and out, showing emptiness",
+   "lighting": "Grey dusk",
+   "fx": "Drifting debris, smoke on horizon",
+   "sfx": "Wind",
+   "captionChunks": "पूरे crew में | सिर्फ़ वही बचा",
+   "shot": 6,
+   "dur": 2.2,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 17.5,
+   "end": 20.6,
+   "beat": "Raft",
+   "subject": "Raft drifts into frame; WORKER climbs on",
+   "acting": "WORKER climbs up, sits, relieved then uneasy",
+   "camera": "Medium, then pull-back reveal of tiny raft",
+   "lighting": "Dawn",
+   "fx": "Water splashes",
+   "sfx": "Water slosh",
+   "captionChunks": "और उसे मिला | एक छोटा सा | wooden raft",
+   "shot": 7,
+   "dur": 3.1,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 20.6,
+   "end": 22.3,
+   "beat": "Hunger",
+   "subject": "Macro of empty tin and dry jug; sun heat shimmer",
+   "acting": "WORKER close, worried",
+   "camera": "Macro insert, then pull to medium",
+   "lighting": "Harsh noon",
+   "fx": "Heat haze",
+   "sfx": "Wind, hollow tap",
+   "captionChunks": "कुछ हफ़्तों में | खाना-पानी ख़त्म",
+   "shot": 8,
+   "dur": 1.7,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 22.3,
+   "end": 25.4,
+   "beat": "Hook",
+   "subject": "Macro of hands bending flashlight wire into a hook",
+   "acting": "WORKER point/hold, expr happy then focused",
+   "camera": "Macro insert, slight orbit",
+   "lighting": "Soft afternoon light",
+   "fx": "Small glints on wire",
+   "sfx": "Metal bend",
+   "captionChunks": "लेकिन उसने हार नहीं मानी | flashlight के तार से | काँटा बनाया",
+   "shot": 9,
+   "dur": 3.1,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 25.4,
+   "end": 29.4,
+   "beat": "Survival",
+   "subject": "Fish pulled up; then rain, cloth and tin catching water",
+   "acting": "WORKER cheer, then arms up to the rain",
+   "camera": "Medium two-beat: fish catch, then rain",
+   "lighting": "Rain-grey grade",
+   "fx": "Rain, splashes, fish flop",
+   "sfx": "Rain, splash",
+   "captionChunks": "मछली पकड़ने का काँटा | और बारिश का पानी जमा किया",
+   "shot": 10,
+   "dur": 4.0,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 29.4,
+   "end": 31.9,
+   "beat": "Shark",
+   "subject": "Low water-level view, shark fin circles the raft",
+   "acting": "WORKER stands, shout/worried",
+   "camera": "Low orbit at water height",
+   "lighting": "Tense late-day, fin shadow",
+   "fx": "Water ripples",
+   "sfx": "Low strings (no music score yet)",
+   "captionChunks": "जब एक छोटी shark ने हमला किया",
+   "shot": 11,
+   "dur": 2.5,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 31.9,
+   "end": 34.3,
+   "beat": "Shark",
+   "subject": "Jug swing, shark flees",
+   "acting": "WORKER swing (pose 'cheer' arm up, shout), then smug",
+   "camera": "Medium, impact shake at 'jug' (~32.65)",
+   "lighting": "Late-day",
+   "fx": "Splash burst",
+   "sfx": "Thud, splash",
+   "captionChunks": "तो उसने पानी के jug से | उसे भी हरा दिया",
+   "shot": 12,
+   "dur": 2.4,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 34.3,
+   "end": 37.0,
+   "beat": "Ignored",
+   "subject": "Tiny ship and plane pass far away; WORKER waves",
+   "acting": "WORKER wave, then slump",
+   "camera": "Wide static then slow push-in",
+   "lighting": "Bright but empty midday",
+   "fx": "Plane trail, tiny wake",
+   "sfx": "Distant engine, fading",
+   "captionChunks": "कई जहाज़ और planes | पास से गुज़रे | पर कोई नहीं रुका",
+   "shot": 13,
+   "dur": 2.7,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 37.0,
+   "end": 39.6,
+   "beat": "Rescue",
+   "subject": "Tally counter hits 133; sunrise; boat appears on horizon",
+   "acting": "WORKER stands, hopeful then surprised",
+   "camera": "Slow orbit into medium",
+   "lighting": "Sunrise grade",
+   "fx": "Sun glow, soft bloom",
+   "sfx": "Rising swell",
+   "captionChunks": "आखिरकार 133 दिन बाद",
+   "shot": 14,
+   "dur": 2.6,
+   "cast": [
+    "WORKER"
+   ]
+  },
+  {
+   "start": 39.6,
+   "end": 42.5,
+   "beat": "Landing",
+   "subject": "Fishing boat with DRIVER and FRIEND; then WORKER walks ashore and cheers",
+   "acting": "DRIVER, FRIEND wave; WORKER walkSegment then cheer",
+   "camera": "Medium to wide pullback from beach",
+   "lighting": "Golden hour",
+   "fx": "Shore foam, dust",
+   "sfx": "Waves, gulls",
+   "captionChunks": "Brazil के मछुआरों ने उसे बचाया | और वो खुद चलकर किनारे आया!",
+   "shot": 15,
+   "dur": 2.9,
+   "cast": [
+    "DRIVER",
+    "FRIEND",
+    "WORKER"
+   ]
+  }
+ ]
+}

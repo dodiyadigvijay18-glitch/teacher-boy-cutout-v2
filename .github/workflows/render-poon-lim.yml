@@ -20,15 +20,15 @@ jobs:
       - run: node tools/check-lock.mjs && node tools/check-production-v2.mjs
       - env:
           ALLOW_SOFTWARE: "1"
-        run: node tools/render.mjs videos/poon-lim-133-days --board --look lit --workers 4
+        run: node tools/render.mjs videos/poon-lim --board --look lit --workers 4
       - env:
           ALLOW_SOFTWARE: "1"
-        run: node tools/render.mjs videos/poon-lim-133-days --video --look lit --blur off --workers 4
+        run: node tools/render.mjs videos/poon-lim --video --look lit --blur off --workers 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: poon-lim-133-days-output
           path: |
-            videos/poon-lim-133-days/out/board.jpg
-            videos/poon-lim-133-days/out/board_checks.txt
-            videos/poon-lim-133-days/out/poon-lim-133-days.mp4
+            videos/poon-lim/out/board.jpg
+            videos/poon-lim/out/board_checks.txt
+            videos/poon-lim/out/poon-lim.mp4
