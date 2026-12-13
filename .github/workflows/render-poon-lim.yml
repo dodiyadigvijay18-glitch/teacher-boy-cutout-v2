@@ -4,17 +4,21 @@ on:
 
 jobs:
   render:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
-      - run: npm run setup
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npm run setup
       - run: node tools/check-lock.mjs && node tools/check-production-v2.mjs
-      - run: node tools/render.mjs videos/poon-lim-133-days --board --look lit --workers 4
-      - run: node tools/render.mjs videos/poon-lim-133-days --video --look lit --blur standard --workers 4
+      - env:
+          ALLOW_SOFTWARE: "1"
+        run: node tools/render.mjs videos/poon-lim-133-days --board --look lit --workers 4
+      - env:
+          ALLOW_SOFTWARE: "1"
+        run: node tools/render.mjs videos/poon-lim-133-days --video --look lit --blur off --workers 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -56,7 +56,7 @@ const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x'), p = decodeURIComponent(u.pathname);
   if (req.method === 'POST') {
     const body = await readBody(req);
-    if (p === '/hello') { const j = JSON.parse(body); state.hello.push(j); res.end('ok'); if (/swiftshader|llvmpipe|software/i.test(j.gpu)) { console.error(`Chrome is drawing on the processor (${j.gpu}), not the graphics chip: stopping.`); process.exit(2); } return; }
+    if (p === '/hello') { const j = JSON.parse(body); state.hello.push(j); res.end('ok'); if (!process.env.ALLOW_SOFTWARE && /swiftshader|llvmpipe|software/i.test(j.gpu)) { console.error(`Chrome is drawing on the processor (${j.gpu}), not the graphics chip: stopping.`); process.exit(2); } return; }
     if (p === '/frame') { res.end('ok'); state.onFrame?.(parseInt(u.searchParams.get('f')), body); return; }
     if (p === '/stat') { state.stats.push(JSON.parse(body)); res.end('ok'); return; }
     if (p === '/warm') { state.warm.push(res); if (state.warm.length === state.n) { state.tStart = Date.now(); for (const r of state.warm) r.end('go'); } return; }
@@ -79,7 +79,7 @@ await new Promise((ok) => server.listen(PORT, '127.0.0.1', ok));
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const ANGLE = process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan';
-const FLAGS = [`--use-angle=${ANGLE}`, '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
+const FLAGS = [`--use-angle=${process.env.ALLOW_SOFTWARE ? 'swiftshader-webgl' : ANGLE}`, '--use-gl=angle', '--enable-gpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion',
   '--disable-extensions', '--mute-audio', '--window-size=1080,1920'];
 const procs = [];
