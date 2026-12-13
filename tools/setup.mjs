@@ -42,13 +42,13 @@ const gpu = await new Promise((ok) => {
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cutout-setup-'));
   const done = (r) => { clearTimeout(to); try { ch?.kill('SIGKILL'); } catch {} srv.close(); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} ok(r); };
   srv.listen(0, '127.0.0.1', () => {
-    const angle = process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan';
-    ch = spawn(b.executablePath, [`--use-angle=${angle}`, '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', `--user-data-dir=${prof}`, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
+    const angle = process.env.ALLOW_SOFTWARE ? 'swiftshader-webgl' : (process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan');
+    ch = spawn(b.executablePath, [`--use-angle=${angle}`, '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-first-run', `--user-data-dir=${prof}`, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
     to = setTimeout(() => done(null), 180000);
   });
 });
 if (!gpu) { console.error('Chrome: no answer from the headless shell in 3 minutes. Run npm run setup again; if it repeats, restart the computer and retry.'); process.exit(1); }
-if (/swiftshader|llvmpipe|software/i.test(gpu) || /no WebGL2/.test(gpu)) { console.error(`Chrome: drawing on the processor (${gpu}). The renderer needs the graphics chip: update the graphics driver and run setup again.`); process.exit(1); }
+if ((!process.env.ALLOW_SOFTWARE && /swiftshader|llvmpipe|software/i.test(gpu)) || /no WebGL2/.test(gpu)) { console.error(`Chrome: drawing on the processor (${gpu}). The renderer needs the graphics chip: update the graphics driver and run setup again.`); process.exit(1); }
 console.log(`Chrome: ok, drawing on ${gpu}`);
 const ex = fs.existsSync(path.join(KIT, 'videos', 'why-nasa-floods-every-shuttle', 'scene.js'));
 console.log(ex ? 'Setup done. Try: node tools/render.mjs videos/why-nasa-floods-every-shuttle --board' : 'Setup done. Ask Claude for a 3D cutout Short.');

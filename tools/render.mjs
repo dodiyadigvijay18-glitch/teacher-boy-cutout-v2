@@ -79,7 +79,7 @@ await new Promise((ok) => server.listen(PORT, '127.0.0.1', ok));
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const ANGLE = process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan';
-const FLAGS = [`--use-angle=${process.env.ALLOW_SOFTWARE ? 'swiftshader-webgl' : ANGLE}`, '--use-gl=angle', '--enable-gpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
+const FLAGS = [`--use-angle=${process.env.ALLOW_SOFTWARE ? 'swiftshader-webgl' : ANGLE}`, '--use-gl=angle', '--enable-gpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion',
   '--disable-extensions', '--mute-audio', '--window-size=1080,1920'];
 const procs = [];
