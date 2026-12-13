@@ -1,0 +1,2 @@
+Teacher Boy Cutout V2
+Install/unzip the whole folder in Claude's execution workspace. Start with SKILL.md and TEST-PROMPT.txt. This package retains the original renderer, extends the cast and adds a new test scene. Static tests are not a completed WebGL render. See guide/reference-style-v2.md for five video observations.

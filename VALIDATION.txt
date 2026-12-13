@@ -1,0 +1,7 @@
+V2 validation in authoring environment:
+- All five uploaded MP4s probed; primary streams 1080x1920 30 fps. 81 sampled frames reviewed visually, sheets included.
+- Actual neutral art from current drawing code rendered in Chromium Canvas2D for all 16 cast roles; visual sheet included.
+- Node static syntax checks and both registry/performance tests passed.
+- Full Three.js WebGL and final MP4 NOT rendered here: pinned npm dependencies missing. Use the packaged board and 10-second render gate in an environment with dependencies and hardware WebGL. Actual motion/lighting/FX quality remains unverified until then.
+- Exact original rig/textures and production engine were not provided. Artwork is an original style reconstruction with a shared face; not pixel-identical. Walk cycle is eight discrete frames, approximate lip flaps optional. Complex environments from references require custom scene work.
+- Optional Montserrat binary not bundled; renderer falls back to system font. Check Hindi caption font and glyph shaping before final export.

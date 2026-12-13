@@ -1,0 +1,25 @@
+name: Render Poon Lim V2 Short
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run setup
+      - run: node tools/check-lock.mjs && node tools/check-production-v2.mjs
+      - run: node tools/render.mjs videos/poon-lim-133-days --board --look lit --workers 4
+      - run: node tools/render.mjs videos/poon-lim-133-days --video --look lit --blur standard --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: poon-lim-133-days-output
+          path: |
+            videos/poon-lim-133-days/out/board.jpg
+            videos/poon-lim-133-days/out/board_checks.txt
+            videos/poon-lim-133-days/out/poon-lim-133-days.mp4

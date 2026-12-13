@@ -1,0 +1,18 @@
+---
+name: teacher-boy-cutout-v2
+description: Create voice-first cinematic vertical faceless story videos with permanent 2.5D round-headed stick-limb cutout characters in a rich 3D Three.js world, based on five reference style studies. Use for Teacher Boy stories, facts, science, history and comedy, including a silent ten-second visual gate.
+---
+# Teacher Boy 2.5D Cinematic Character Lock V2
+This is an executable kit plus production instructions, not a finished video generator hosted as a service. Read `guide/reference-style-v2.md` and `guide/production-v2.md` before authoring any scene. Read `guide/scene.md`, `LIGHT.md` and `guide/original-workflow.md` for inherited Three.js API. V2 rules override the original sample's workflow.
+
+## Identity lock
+- `kit/card-art.js` is the only master art module. `kit/locked-cast.js` contains 16 frozen registered costumes, all with `TB_CUTOUT_MASTER_V1` geometry. `kit/locked-card.js` constructs the cards. Use `lockedCard(world,'ENGINEER',[x,y,z],{pose:'stand',expr:'neutral'})`. Do not use raw Card or AI images for new production characters. Do not alter head, eyes, nose, brows, mouth rules, torso or limb geometry without explicit user approval. Hair, hats, clothes, accessories and registered poses may differ. Keep each cast ID fixed per episode. Add new costumes via registry only, then repeat visual gate.
+- Six historical roles preserved: RED, GREEN, WHITE, CAPTAIN, BLUE, GOLD. Ten modern roles: DRIVER, FRIEND, WORKER, ENGINEER, OFFICER, MANAGER, BUSINESS, INMATE, SCIENTIST, TECHNICIAN. `kit/performance-v2.js` provides deterministic eight-frame walk, pose tracks, approximate mouth flaps from word timing. `kit/cinematic-v2.js` provides seeded particles and impact camera. No claim of identical reference rig or complete lip sync.
+
+## Install and first test
+Extract all code files together in a writable workspace. If Skill uploader only retains instructions, separately unpack this ZIP into the execution workspace; do not silently create a different engine. Node 20+, npm dependencies pinned in package-lock, Chrome headless shell with hardware WebGL, ffmpeg required. `npm ci` then `npm run setup` only if missing; actual GPU/software failures must be reported, not faked. Run `node tools/check-lock.mjs` and `node tools/check-production-v2.mjs`. Preview actual neutral art with `tools/character-preview.html` served from kit root via local static server. Review reference sheets in `assets/references`.
+
+Silent test authorized by request, no credits. `node tools/render.mjs videos/cinematic-lock-test-v2 --board --look lit` first, then inspect `out/board.jpg` and `out/board_checks.txt`. Correct framing, never redesign faces. `node tools/render.mjs videos/cinematic-lock-test-v2 --video --look lit --blur standard` next. Original fictional workshop light demo: 0–3s moving wide/medium reveal and walk; 3–6s mechanism/reaction and timed light/spark effect; 6–10s night payoff and pullback, same two roles. Verify 300 frames, 10 seconds, 1080×1920, 30 fps; inspect frames across every shot. Return actual MP4 and stills, report blockers if not rendered. Existing V1 test is retained as a fallback comparison, not a substitute. Do not use paid voice for visual test.
+
+## Production order
+Story/script → approved narration → one Teacher Boy Voice take or supplied audio → actual word timing → storyboard with audio beats → locked cast + custom 3D sets → camera and action → scene-motivated effects → SFX/music mix and captions → review board → render and verify MP4. See production guide for detailed requirements. No duplicate paid requests, no speed manipulation, no female voice. Existing NASA example is an inherited API example only, not a locked cast or a template for new stories.
