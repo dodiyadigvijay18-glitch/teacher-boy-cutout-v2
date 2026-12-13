@@ -43,7 +43,7 @@ const gpu = await new Promise((ok) => {
   const done = (r) => { clearTimeout(to); try { ch?.kill('SIGKILL'); } catch {} srv.close(); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} ok(r); };
   srv.listen(0, '127.0.0.1', () => {
     const angle = process.env.ALLOW_SOFTWARE ? 'swiftshader-webgl' : (process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan');
-    ch = spawn(b.executablePath, [`--use-angle=${angle}`, '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-first-run', `--user-data-dir=${prof}`, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
+    ch = spawn(b.executablePath, [`--use-angle=${angle}`, '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-sandbox', '--enable-unsafe-swiftshader', '--no-first-run', `--user-data-dir=${prof}`, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
     to = setTimeout(() => done(null), 180000);
   });
 });
